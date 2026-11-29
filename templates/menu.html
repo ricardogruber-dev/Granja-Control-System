@@ -7,17 +7,18 @@
     <title>Granja Control - Menu</title>
 </head>
 <body class="position-relative" style="background-image: url('../static/Gemini_Generated_Image_31ppcq31ppcq31pp.png'); background-size: cover; background-repeat: no-repeat; background-attachment: fixed;">
-    <div class="container min-vh-100 d-flex flex-column align-items-center py-4">
+    
+    <div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center gap-4 py-4">
         
-        <!-- TÍTULO NO TOPO -->
-        <div class="p-4 rounded border shadow text-center mt-2 mb-auto" style="background-color: #4A2E11; width: 100%; max-width: 480px;">
+        <!-- TÍTULO -->
+        <div class="p-4 rounded border shadow text-center" style="background-color: #4A2E11; width: 100%; max-width: 480px;">
             <h1 class="fw-extrabold mb-0 text-white display-3 text-uppercase" style="letter-spacing: 2px;">GRANJA CONTROL</h1>
             <hr class="my-2 border-2 border-white opacity-25">
             <small class="text-white fw-bold text-uppercase" style="letter-spacing: 1px;">Sistema de Gestão</small>
         </div>
 
         <!-- OPÇÕES -->
-        <div class="p-4 bg-light rounded border shadow mb-auto" style="width: 100%; max-width: 400px;">
+        <div class="p-4 bg-light rounded border shadow" style="width: 100%; max-width: 400px;">
             <h5 class="fw-bold mb-3 text-center text-dark">Selecione a Opção</h5>
 
             <div class="d-grid gap-2">
@@ -33,7 +34,7 @@
                     Faturamento Diário
                     <small class="text-white">➔</small>
                 </a>
-                <a href="{{ url_for('tela_lucro') }}" class="btn text-white fw-bold py-2 text-start px-3 d-flex justify-content-between align-items-center mt-2" style="background-color: #4A2E11; border-color: #4A2E11;">
+                <a href="{{ url_for('tela_lucro') }}" class="btn text-white fw-bold py-2 text-start px-3 d-flex justify-content-between align-items-center" style="background-color: #4A2E11; border-color: #4A2E11;">
                     Lucro Mensal
                     <small class="text-white">➔</small>
                 </a>
@@ -41,5 +42,6 @@
         </div>
 
     </div>
+
 </body>
 </html>
