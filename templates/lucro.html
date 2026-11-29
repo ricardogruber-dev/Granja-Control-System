@@ -7,7 +7,6 @@
     <title>Lucro Mensal - Granja Control</title>
 </head>
 <body class="position-relative" style="background-image: url('../static/Gemini_Generated_Image_31ppcq31ppcq31pp.png'); background-size: cover; background-repeat: no-repeat; background-attachment: fixed;">
-    <!-- BOTÃO DE VOLTAR AO MENU -->
     <a href="{{ url_for('menu_principal') }}" class="btn btn-dark bg-opacity-75 text-white position-absolute top-0 start-0 m-3 shadow border border-secondary rounded-3 d-flex align-items-center gap-2 fw-bold">
         <span>⬅</span> Menu
     </a>
@@ -60,7 +59,7 @@
                             <td class="text-start">Despesas</td>
                             <td class="text-danger">- R$ {{ "%.2f"|format(dados.total_despesas) }}</td>
                         </tr>
-                        <tr class="table-active fs-6">
+                        <tr class="table-active fs-5">
                             <td class="text-start">Lucro Total</td>
                             <td class="{% if dados.lucro_total >= 0 %}text-success{% else %}text-danger{% endif %}">
                                 R$ {{ "%.2f"|format(dados.lucro_total) }}
