@@ -71,8 +71,7 @@
                                     </button>
 
                                     <form method="POST"
-                                          action="{{ url_for('excluir_faturamento', indice=item.indice) }}"
-                                          onsubmit="return confirm('Deseja realmente excluir este registro de faturamento?');">
+                                          action="{{ url_for('excluir_faturamento', indice=item.indice) }}">
                                         <input type="hidden" name="mes" value="{{ dados.mes_selecionado }}">
                                         <button type="submit" class="btn btn-outline-danger btn-sm">
                                             Excluir
