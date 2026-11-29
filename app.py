@@ -91,6 +91,42 @@ def salvar_gasto(categoria, valor):
 
     salvar_json(ARQUIVO_GASTOS, gastos)
 
+def editar_categoria_por_indice(indice, novo_nome):
+    novo_nome = novo_nome.strip()
+    if not novo_nome:
+        return
+
+    categorias = ler_categorias()
+    if not (0 <= indice < len(categorias)):
+        return
+
+    nome_antigo = categorias[indice]
+
+    # Evita duplicar se já existir outro nome igual em outro índice
+    if novo_nome in categorias and categorias.index(novo_nome) != indice:
+        return
+
+    categorias[indice] = novo_nome
+    salvar_json(ARQUIVO_CATEGORIAS, categorias)
+
+    # Atualiza o nome da categoria nos gastos já lançados
+    if nome_antigo != novo_nome:
+        gastos = ler_gastos()
+        alterou_gasto = False
+        for item in gastos:
+            if item.get("categoria") == nome_antigo:
+                item["categoria"] = novo_nome
+                alterou_gasto = True
+        if alterou_gasto:
+            salvar_json(ARQUIVO_GASTOS, gastos)
+
+
+def excluir_categoria_por_indice(indice):
+    categorias = ler_categorias()
+    if 0 <= indice < len(categorias):
+        categorias.pop(indice)
+        salvar_json(ARQUIVO_CATEGORIAS, categorias)
+
 # FUNÇÕES DA TELA 2 (Ovos)
 def ler_ovos():
     return ler_json(ARQUIVO_OVOS, [])
@@ -227,9 +263,14 @@ def menu_principal():
 def index():
     categorias = ler_categorias()
     gastos = ler_gastos()
-    # Associa cada gasto ao seu índice real em gastos.json
     gastos_com_indice = [{"indice": i, **item} for i, item in enumerate(gastos)]
-    return render_template("index.html", categorias=categorias, gastos=gastos_com_indice)
+    edit_cat = request.args.get("edit_cat", type=int)
+    return render_template(
+        "index.html",
+        categorias=categorias,
+        gastos=gastos_com_indice,
+        edit_cat=edit_cat
+    )
 
 
 @app.route("/excluir_despesa/<int:indice>", methods=['POST'])
@@ -282,6 +323,18 @@ def registrar_gasto():
         except ValueError:
             pass
 
+    return redirect(url_for('index'))
+
+@app.route("/editar_categoria/<int:indice>", methods=['POST'])
+def editar_categoria(indice):
+    novo_nome = request.form.get('nome_categoria', '')
+    editar_categoria_por_indice(indice, novo_nome)
+    return redirect(url_for('index'))
+
+
+@app.route("/excluir_categoria/<int:indice>", methods=['POST'])
+def excluir_categoria(indice):
+    excluir_categoria_por_indice(indice)
     return redirect(url_for('index'))
 
 
