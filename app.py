@@ -111,10 +111,13 @@ def obter_dados_tela_ovos(mes_solicitado=None):
     registros = ler_ovos()
 
     meses_disponiveis = listar_meses(registros)
-
     mes_selecionado = mes_solicitado if mes_solicitado in meses_disponiveis else meses_disponiveis[0]
 
-    registros_do_mes = [r for r in registros if r.get("data", "")[3:] == mes_selecionado]
+    registros_do_mes = [
+        {"indice": i, **r}
+        for i, r in enumerate(registros)
+        if r.get("data", "")[3:] == mes_selecionado
+    ]
     total_ovos = sum(int(r.get("quantidade", 0)) for r in registros_do_mes)
 
     return {
@@ -145,11 +148,12 @@ def obter_dados_tela_faturamento(mes_solicitado=None):
     faturamentos = ler_faturamento()
 
     meses_disponiveis = listar_meses(faturamentos)
-
     mes_selecionado = mes_solicitado if mes_solicitado in meses_disponiveis else meses_disponiveis[0]
 
+    # Enumera ANTES de filtrar para preservar o índice real em faturamento.json
     registros_mes = [
-        item for item in faturamentos
+        {"indice": i, **item}
+        for i, item in enumerate(faturamentos)
         if item.get("data", "")[3:] == mes_selecionado
     ]
 
@@ -299,6 +303,30 @@ def registrar_ovos():
 
     return redirect(url_for('tela_ovos'))
 
+@app.route("/excluir_ovos/<int:indice>", methods=['POST'])
+def excluir_ovos(indice):
+    registros = ler_ovos()
+    mes = request.form.get('mes')
+    if 0 <= indice < len(registros):
+        registros.pop(indice)
+        salvar_json(ARQUIVO_OVOS, registros)
+    return redirect(url_for('tela_ovos', EscolherMes=mes))
+
+
+@app.route("/editar_ovos/<int:indice>", methods=['POST'])
+def editar_ovos(indice):
+    registros = ler_ovos()
+    mes = request.form.get('mes')
+    nova_qtd = request.form.get('quantidade')
+
+    if 0 <= indice < len(registros) and nova_qtd:
+        try:
+            registros[indice]["quantidade"] = int(nova_qtd)
+            salvar_json(ARQUIVO_OVOS, registros)
+        except ValueError:
+            pass
+
+    return redirect(url_for('tela_ovos', EscolherMes=mes))
 
 # --- TELA 3: FATURAMENTO ---
 @app.route("/faturamento", methods=['GET'])
@@ -319,6 +347,30 @@ def registrar_faturamento():
 
     return redirect(url_for('tela_faturamento'))
 
+@app.route("/excluir_faturamento/<int:indice>", methods=['POST'])
+def excluir_faturamento(indice):
+    registros = ler_faturamento()
+    mes = request.form.get('mes')
+    if 0 <= indice < len(registros):
+        registros.pop(indice)
+        salvar_json(ARQUIVO_FATURAMENTO, registros)
+    return redirect(url_for('tela_faturamento', EscolherMes=mes))
+
+
+@app.route("/editar_faturamento/<int:indice>", methods=['POST'])
+def editar_faturamento(indice):
+    registros = ler_faturamento()
+    mes = request.form.get('mes')
+    novo_valor = request.form.get('valor_ganho')
+
+    if 0 <= indice < len(registros) and novo_valor:
+        try:
+            registros[indice]["valor_ganho"] = converter_valor(novo_valor)
+            salvar_json(ARQUIVO_FATURAMENTO, registros)
+        except ValueError:
+            pass
+
+    return redirect(url_for('tela_faturamento', EscolherMes=mes))
 
 # --- TELA 4: LUCRO MENSAL ---
 @app.route("/lucro", methods=['GET'])
