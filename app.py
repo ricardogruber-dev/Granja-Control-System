@@ -71,19 +71,25 @@ def salvar_nome_despesa(nova_categoria):
 
 def salvar_gasto(categoria, valor):
     gastos = ler_gastos()
-    encontrado = False
+    agora = datetime.now()
+    data = agora.strftime("%d/%m/%Y")
+    hora = agora.strftime("%H:%M:%S")
 
     for item in gastos:
         if item.get("categoria") == categoria:
             item["valor"] = valor
-            encontrado = True
+            item["data"] = data
+            item["hora"] = hora
             break
-
-    if not encontrado:
-        gastos.append({"categoria": categoria, "valor": valor})
+    else:
+        gastos.append({
+            "categoria": categoria,
+            "valor": valor,
+            "data": data,
+            "hora": hora
+        })
 
     salvar_json(ARQUIVO_GASTOS, gastos)
-
 
 # FUNÇÕES DA TELA 2 (Ovos)
 def ler_ovos():
@@ -216,8 +222,44 @@ def menu_principal():
 @app.route("/despesas", methods=['GET'])
 def index():
     categorias = ler_categorias()
-    return render_template("index.html", categorias=categorias)
+    gastos = ler_gastos()
+    # Associa cada gasto ao seu índice real em gastos.json
+    gastos_com_indice = [{"indice": i, **item} for i, item in enumerate(gastos)]
+    return render_template("index.html", categorias=categorias, gastos=gastos_com_indice)
 
+
+@app.route("/excluir_despesa/<int:indice>", methods=['POST'])
+def excluir_despesa(indice):
+    gastos = ler_gastos()
+    if 0 <= indice < len(gastos):
+        gastos.pop(indice)
+        salvar_json(ARQUIVO_GASTOS, gastos)
+    return redirect(url_for('index'))
+
+
+@app.route("/editar_despesa/<int:indice>", methods=['POST'])
+def editar_despesa(indice):
+    gastos = ler_gastos()
+    if 0 <= indice < len(gastos):
+        nova_categoria = request.form.get('categoria')
+        novo_valor = request.form.get('valor')
+
+        if nova_categoria:
+            gastos[indice]["categoria"] = nova_categoria.strip()
+            salvar_nome_despesa(nova_categoria)
+
+        if novo_valor:
+            try:
+                gastos[indice]["valor"] = converter_valor(novo_valor)
+                agora = datetime.now()
+                gastos[indice]["data"] = agora.strftime("%d/%m/%Y")
+                gastos[indice]["hora"] = agora.strftime("%H:%M:%S")
+            except ValueError:
+                pass
+
+        salvar_json(ARQUIVO_GASTOS, gastos)
+
+    return redirect(url_for('index'))
 
 @app.route("/Despesas", methods=['POST'])
 def cadastrar_categoria():
