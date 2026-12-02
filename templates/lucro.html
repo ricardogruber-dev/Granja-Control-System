@@ -42,7 +42,7 @@
                         {% for linha in dados.linhas %}
                         <tr>
                             <td>{{ linha.dia }}</td>
-                            <td class="text-success fw-semibold">+ R$ {{ "%.2f"|format(linha.valor) }}</td>
+                            <td class="text-success fw-semibold">+ R$ {{ linha.valor|moeda }}</td>
                         </tr>
                         {% else %}
                         <tr>
@@ -53,16 +53,16 @@
                     <tfoot class="table-group-divider fw-bold">
                         <tr class="table-light">
                             <td class="text-start">Faturamento</td>
-                            <td class="text-success">+ R$ {{ "%.2f"|format(dados.total_faturamento) }}</td>
+                            <td class="text-success">+ R$ {{ dados.total_faturamento|moeda }}</td>
                         </tr>
                         <tr class="table-light">
                             <td class="text-start">Despesas</td>
-                            <td class="text-danger">- R$ {{ "%.2f"|format(dados.total_despesas) }}</td>
+                            <td class="text-danger">- R$ {{ dados.total_despesas|moeda }}</td>
                         </tr>
                         <tr class="table-active fs-5">
                             <td class="text-start">Lucro Total</td>
                             <td class="{% if dados.lucro_total >= 0 %}text-success{% else %}text-danger{% endif %}">
-                                R$ {{ "%.2f"|format(dados.lucro_total) }}
+                                R$ {{ dados.lucro_total|moeda }}
                             </td>
                         </tr>
                     </tfoot>

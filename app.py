@@ -50,6 +50,13 @@ def converter_valor(texto):
         raise ValueError("valor inválido")
     return valor
 
+@app.template_filter("moeda")
+def formatar_moeda(valor):
+    try:
+        return f"{float(valor):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except (TypeError, ValueError):
+        return "0,00"
+
 
 # FUNÇÕES DA TELA 1 (DESPESAS)
 
