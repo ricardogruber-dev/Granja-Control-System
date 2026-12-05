@@ -6,11 +6,10 @@ Sistema web simples para controlar despesas, coleta de ovos, faturamento e lucro
 ![Flask](https://img.shields.io/badge/Flask-black?logo=flask)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?logo=bootstrap&logoColor=white)
 
-## Sobre
+Sobre
+O Granja Control substitui anotações em papel por um painel web local. Ele permite registrar o que a granja gasta, quantos ovos são coletados por dia e quanto é faturado, calculando automaticamente o lucro do mês (faturamento menos despesas).
 
-O Granja Control substitui anotações em papel por um painel web local. Ele permite registrar o que a granja gasta, quantos ovos são coletados por dia e quanto é faturado, e calcula o lucro do mês (faturamento menos despesas).
-
-Feito para pequenos produtores que querem acompanhar as contas da granja sem depender de planilhas ou de um banco de dados. Os dados ficam em arquivos JSON na própria pasta do projeto.
+Desenvolvido como projeto final do 1º semestre do curso Técnico em Desenvolvimento de Sistemas no SENAI, o sistema foi pensado para pequenos produtores que querem acompanhar as contas da granja sem depender de planilhas ou de um banco de dados complexo. Todos os registros ficam salvos localmente em arquivos JSON na própria pasta do projeto.
 
 ## Funcionalidades
 
